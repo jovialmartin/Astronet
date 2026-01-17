@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Astronet | Admin Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: radial-gradient(circle at top, #0b2a4a, #000814);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .dashboard {
+            width: 420px;
+            background: rgba(6, 18, 45, 0.95);
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 0 50px rgba(0, 140, 255, 0.7);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .role {
+            font-size: 14px;
+            color: #9ecbff;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: rgba(20, 40, 90, 0.8);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(0, 140, 255, 0.4);
+        }
+
+        .card h3 {
+            margin-bottom: 8px;
+        }
+
+        .logout {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #e74c3c;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .logout:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <h1>Welcome Admin 🚀</h1>
+    <p class="role">Astronet Administrator</p>
+
+    <div class="card">
+        <h3>👥 Manage Members</h3>
+        <p>Add, remove or view members</p>
+    </div>
+
+    <div class="card">
+        <h3>📅 Events Control</h3>
+        <p>Create and manage astrophysics events</p>
+    </div>
+
+    <div class="card">
+        <h3>📊 System Overview</h3>
+        <p>Monitor Astronet activities</p>
+    </div>
+
+    <a href="/logout" class="logout">Logout</a>
+</div>
+
+</body>
+</html>

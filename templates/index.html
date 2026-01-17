@@ -1,43 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Astronet | SAPS Login</title>
-
-  <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <title>Astronet Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-  <div class="login-card">
+<div class="login-card">
 
-    <!-- College Image -->
-    <div class="image-box">
-      <img src="sju-campus.jpg" alt="St Joseph's University">
-    </div>
+    <!-- Image -->
+    <img src="{{ url_for('static', filename='sju-campus.jpg') }}" class="banner">
 
-    <h1>Astronet</h1>
+    <h2>Astronet</h2>
     <p class="subtitle">St Joseph’s Astrophysical Society (SAPS)</p>
 
-    <input type="email" placeholder="Email">
-    <input type="password" placeholder="Password">
+    <form method="POST">
 
-    <button class="login-btn">Login</button>
-    <button class="register-btn">Register</button>
+        <input type="email" name="email" placeholder="Email" required>
 
-    <div class="divider">OR</div>
+        <!-- Password with eye -->
+        <div class="password-box">
+            <input
+                type="password"
+                name="password"
+                id="password"
+                placeholder="Password"
+                minlength="6"
+                required
+            >
+            <span class="eye" onclick="togglePassword()">👁</span>
+        </div>
 
-    <button class="google-btn">
-      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
-      Sign in with Google
+        <!-- Login button -->
+        <button type="submit" class="login-btn">Login</button>
+
+        <!-- Error message (only when wrong login) -->
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+    </form>
+
+    <!-- Sign Up button -->
+    <a href="/signup" class="signup-btn">Sign Up</a>
+
+    <!-- Forgot password -->
+    <a href="#" class="forgot">Forgot password?</a>
+
+    <div class="or">OR</div>
+
+    <!-- Google button (UI only) -->
+    <button type="button" class="google-btn">
+        <img src="https://developers.google.com/identity/images/g-logo.png">
+        Sign in with Google
     </button>
 
     <p class="footer">© Astronet | SAPS</p>
-  </div>
+
+</div>
+
+<!-- Eye button script -->
+<script>
+function togglePassword() {
+    const pwd = document.getElementById("password");
+    pwd.type = pwd.type === "password" ? "text" : "password";
+}
+</script>
 
 </body>
+<div class="space"></div>
 </html>
+
